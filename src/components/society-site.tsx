@@ -1,3 +1,4 @@
+
 import {
   BookOpen,
   CalendarDays,
@@ -136,6 +137,7 @@ function SiteSidebar() {
 
 function SocietyLayout({ section }: { section: SocietySection }) {
   const { language } = useSocietyLanguage();
+  const isArticlesPage = section.path === "/articles";
 
   return (
     <SidebarProvider defaultOpen>
@@ -159,15 +161,35 @@ function SocietyLayout({ section }: { section: SocietySection }) {
           </div>
           <LanguageSwitch />
         </header>
+
         <main
           className="flex min-h-[calc(100svh-4rem)] flex-1 items-start"
           dir={language === "ur" ? "rtl" : "ltr"}
         >
           <section className="mx-auto w-full max-w-5xl px-6 py-16 sm:px-10 sm:py-24">
             <div className="h-1 w-14 bg-gold" aria-hidden="true" />
+
             <h1 className="mt-6 font-display text-3xl font-bold leading-tight text-deep sm:text-4xl">
               {section.title}
             </h1>
+
+            {isArticlesPage && (
+              <div className="mt-6 border-y border-border bg-white px-3 py-4 sm:px-5">
+                <div
+                  dir="rtl"
+                  lang="ur"
+                  className="flex flex-wrap items-center justify-center gap-x-3 gap-y-2 text-center"
+                >
+                  <span className="font-urdu text-lg font-bold text-purple-700 sm:text-xl">
+                    آج کی بات:
+                  </span>
+
+                  <p className="font-urdu text-lg font-semibold leading-relaxed text-green-700 sm:text-xl">
+                    بڑھاپے سے پہلے جوانی اور بیماری سے پہلے صحت سے فائدہ اٹھاؤ۔
+                  </p>
+                </div>
+              </div>
+            )}
           </section>
         </main>
       </SidebarInset>
