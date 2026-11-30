@@ -14,6 +14,7 @@ import {
 } from "lucide-react";
 import { Link, useRouterState } from "@tanstack/react-router";
 import { Button } from "@/components/ui/button";
+import { LectureList } from "@/components/lecture-list";
 import {
   Sidebar,
   SidebarContent,
@@ -138,6 +139,7 @@ function SiteSidebar() {
 function SocietyLayout({ section }: { section: SocietySection }) {
   const { language } = useSocietyLanguage();
   const isArticlesPage = section.path === "/articles";
+  const isLecturesPage = section.path === "/lectures";
 
   return (
     <SidebarProvider defaultOpen>
@@ -173,6 +175,7 @@ function SocietyLayout({ section }: { section: SocietySection }) {
               {section.title}
             </h1>
 
+            {/* Articles page quote */}
             {isArticlesPage && (
               <div className="mt-6 border-y border-border bg-white px-3 py-4 sm:px-5">
                 <div
@@ -190,6 +193,30 @@ function SocietyLayout({ section }: { section: SocietySection }) {
                 </div>
               </div>
             )}
+
+            {/* Lectures page quote */}
+            {isLecturesPage && (
+              <div className="mt-6 mb-8 border-y border-border bg-white px-4 py-5 sm:px-6">
+                <p
+                  dir="rtl"
+                  lang="ur"
+                  className="text-center font-urdu text-lg font-semibold leading-[2] text-deep sm:text-xl"
+                >
+                  میرے بعد تم میں سے بہترین وہ ہے جو علم سیکھے اور اسے پھیلائے۔
+                </p>
+
+                <p
+                  dir="rtl"
+                  lang="ur"
+                  className="mt-2 text-center font-urdu text-sm font-medium text-teal"
+                >
+                  — رسول اکرم ﷺ
+                </p>
+              </div>
+            )}
+
+            {/* Lectures list */}
+            {isLecturesPage && <LectureList />}
           </section>
         </main>
       </SidebarInset>
