@@ -5,6 +5,7 @@ import {
   ClipboardCheck,
   Code2,
   Heart,
+  Home,
   LayoutDashboard,
   Megaphone,
   Newspaper,
@@ -52,6 +53,21 @@ function SectionNavigation() {
 
   return (
     <SidebarMenu>
+      {/* Home Navigation */}
+      <SidebarMenuItem>
+        <SidebarMenuButton
+          asChild
+          isActive={pathname === "/"}
+          className="h-10 rounded-sm px-3 font-semibold text-foreground/85 transition-colors hover:bg-sidebar-accent hover:text-teal data-[active=true]:border-s-2 data-[active=true]:border-gold data-[active=true]:bg-sidebar-accent data-[active=true]:text-teal"
+        >
+          <Link to="/" onClick={() => isMobile && setOpenMobile(false)}>
+            <Home className="size-4 text-teal" aria-hidden="true" />
+            <span>HOME</span>
+          </Link>
+        </SidebarMenuButton>
+      </SidebarMenuItem>
+
+      {/* Existing Website Sections */}
       {societySections.map((section, index) => {
         const Icon = sectionIcons[index] ?? Newspaper;
         return (
@@ -61,7 +77,10 @@ function SectionNavigation() {
               isActive={pathname === section.path}
               className="h-10 rounded-sm px-3 font-semibold text-foreground/85 transition-colors hover:bg-sidebar-accent hover:text-teal data-[active=true]:border-s-2 data-[active=true]:border-gold data-[active=true]:bg-sidebar-accent data-[active=true]:text-teal"
             >
-              <Link to={section.path} onClick={() => isMobile && setOpenMobile(false)}>
+              <Link
+                to={section.path}
+                onClick={() => isMobile && setOpenMobile(false)}
+              >
                 <Icon className="size-4 text-teal" aria-hidden="true" />
                 <span>{section.title}</span>
               </Link>
