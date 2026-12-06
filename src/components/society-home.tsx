@@ -124,9 +124,91 @@ type LectureScheduleItem = {
   published: boolean;
 };
 
-// Temporary placeholder. Replace with published Admin Dashboard/Supabase records
-// when the lecture database connection is implemented.
-const lectureSchedule: LectureScheduleItem[] = [];
+// Temporary manually-managed lecture data.
+// Later, replace this array with published Supabase/Admin Dashboard records.
+const lectureSchedule: LectureScheduleItem[] = [
+  {
+    id: "lecture-2026-12-06",
+    maulanaName: "مولانا جواد حیدر ہاشمی",
+    maulanaPhoto: "/lectures/maulana-jawad-haider-hashmi.jpg",
+    topic: "ہفتہ وار تربیتی و فکری دروس",
+    date: "2026-12-06",
+    venue: "Imamia Masjid",
+    published: true,
+  },
+  {
+    id: "lecture-2026-12-13",
+    maulanaName: "ڈاکٹر شہاب تہذیب جعفری",
+    maulanaPhoto: "/lectures/dr-shahab-tahzeeb-jafri.jpg",
+    topic: "ہفتہ وار تربیتی و فکری دروس",
+    date: "2026-12-13",
+    venue: "Imamia Masjid",
+    published: true,
+  },
+  {
+    id: "lecture-2026-12-20",
+    maulanaName: "مولانا سید ضیغم علی رضوی",
+    maulanaPhoto: "/lectures/syed-zigham-ali-rizvi.jpg",
+    topic: "ہفتہ وار تربیتی و فکری دروس",
+    date: "2026-12-20",
+    venue: "Imamia Masjid",
+    published: true,
+  },
+  {
+    id: "lecture-2026-12-27",
+    maulanaName: "مولانا قاری مظفر",
+    maulanaPhoto: "/lectures/qari-muzaffar.jpg",
+    topic: "ہفتہ وار تربیتی و فکری دروس",
+    date: "2026-12-27",
+    venue: "Imamia Masjid",
+    published: true,
+  },
+  {
+    id: "lecture-2027-01-03",
+    maulanaName: "مولانا جمشید اقبال",
+    maulanaPhoto: "/lectures/jamshed-iqbal.jpg",
+    topic: "ہفتہ وار تربیتی و فکری دروس",
+    date: "2027-01-03",
+    venue: "Imamia Masjid",
+    published: true,
+  },
+  {
+    id: "lecture-2027-01-10",
+    maulanaName: "مولانا مجاہد حسین دامانی",
+    maulanaPhoto: "/lectures/mujahid-hussain-damani.jpg",
+    topic: "ہفتہ وار تربیتی و فکری دروس",
+    date: "2027-01-10",
+    venue: "Imamia Masjid",
+    published: true,
+  },
+  {
+    id: "lecture-2027-01-17",
+    maulanaName: "مولانا بشیر نقوی",
+    maulanaPhoto: "/lectures/bashir-naqvi.jpg",
+    topic: "ہفتہ وار تربیتی و فکری دروس",
+    date: "2027-01-17",
+    venue: "Imamia Masjid",
+    published: true,
+  },
+  {
+    id: "lecture-2027-01-24",
+    maulanaName: "مولانا کاظم عباس نقوی",
+    maulanaPhoto: "/lectures/kazim-abbas-naqvi.jpg",
+    topic: "ہفتہ وار تربیتی و فکری دروس",
+    date: "2027-01-24",
+    venue: "Imamia Masjid",
+    published: true,
+  },
+  {
+    id: "lecture-2027-01-31",
+    maulanaName: "مولانا شاہد رضا کاشفی",
+    maulanaPhoto: "/lectures/shahid-rizvi-kashfi.jpg",
+    topic: "ہفتہ وار تربیتی و فکری دروس",
+    date: "2027-01-31",
+    venue: "Imamia Masjid",
+    published: true,
+  },
+];
 
 function scheduleDateKey(date: Date) {
   const year = date.getFullYear();
