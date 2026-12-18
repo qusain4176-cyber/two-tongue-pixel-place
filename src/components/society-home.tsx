@@ -33,6 +33,7 @@ import {
 } from "@/components/ui/sheet";
 import { societySections } from "@/lib/society-sections";
 import { useSocietyLanguage } from "@/lib/society-language";
+import { supabase } from "@/lib/supabase";
 
 const sectionIcons: LucideIcon[] = [
   Newspaper, Target, CalendarDays, Users, BookOpen,
@@ -124,8 +125,9 @@ type LectureScheduleItem = {
   published: boolean;
 };
 
-// Temporary manually-managed lecture data.
-// Later, replace this array with published Supabase/Admin Dashboard records.
+// Local fallback data remains visible until at least one published lecture
+// is added to Supabase. Once Supabase has published records, those records
+// replace this temporary list.
 const lectureSchedule: LectureScheduleItem[] = [
   {
     id: "lecture-2026-12-06",
@@ -260,6 +262,7 @@ function LectureDetails({ lectures }: { lectures: LectureScheduleItem[] }) {
 
 function MonthlyLectureSchedule() {
   const [activeTab, setActiveTab] = useState<"upcoming" | "schedule">("upcoming");
+  const [lectures, setLectures] = useState<LectureScheduleItem[]>(lectureSchedule);
   const [visibleMonth, setVisibleMonth] = useState(() => {
     const now = new Date();
     return new Date(now.getFullYear(), now.getMonth(), 1);
@@ -271,10 +274,51 @@ function MonthlyLectureSchedule() {
     return scheduleDateKey(sunday);
   });
 
+  // Load published lecture records from Supabase.
+  useEffect(() => {
+    let cancelled = false;
+
+    async function loadLectures() {
+      const { data, error } = await supabase
+        .from("lectures")
+        .select("id, maulana_name, maulana_photo, topic, lecture_date, venue, published")
+        .eq("published", true)
+        .order("lecture_date", { ascending: true });
+
+      if (error) {
+        console.error("Error loading published lectures from Supabase:", error);
+        return;
+      }
+
+      if (cancelled || !data) return;
+
+      // Use database records when available; otherwise keep the local fallback.
+      if (data.length > 0) {
+        const databaseLectures: LectureScheduleItem[] = data.map((item) => ({
+          id: item.id,
+          maulanaName: item.maulana_name,
+          maulanaPhoto: item.maulana_photo ?? "",
+          topic: item.topic,
+          date: item.lecture_date,
+          venue: item.venue,
+          published: item.published,
+        }));
+
+        setLectures(databaseLectures);
+      }
+    }
+
+    void loadLectures();
+
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
   const today = scheduleDateKey(new Date());
   const publishedLectures = useMemo(
-    () => lectureSchedule.filter((lecture) => lecture.published).sort((a, b) => a.date.localeCompare(b.date)),
-    [],
+    () => lectures.filter((lecture) => lecture.published).sort((a, b) => a.date.localeCompare(b.date)),
+    [lectures],
   );
   const upcomingLecture = publishedLectures.find((lecture) => lecture.date >= today);
 
