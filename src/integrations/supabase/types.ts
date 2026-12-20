@@ -14,7 +14,114 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      articles: {
+        Row: {
+          content: string | null
+          content_urdu: string | null
+          created_at: string | null
+          id: string
+          image_url: string | null
+          published: boolean | null
+          title: string
+          title_urdu: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          content?: string | null
+          content_urdu?: string | null
+          created_at?: string | null
+          id?: string
+          image_url?: string | null
+          published?: boolean | null
+          title: string
+          title_urdu?: string | null
+        }
+        Update: {
+          content?: string | null
+          content_urdu?: string | null
+          created_at?: string | null
+          id?: string
+          image_url?: string | null
+          published?: boolean | null
+          title?: string
+          title_urdu?: string | null
+        }
+        Relationships: []
+      }
+      lectures: {
+        Row: {
+          created_at: string | null
+          id: string
+          lecture_date: string
+          maulana_name: string
+          maulana_photo: string | null
+          published: boolean | null
+          topic: string
+          venue: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string | null
+          id?: string
+          lecture_date: string
+          maulana_name: string
+          maulana_photo?: string | null
+          published?: boolean | null
+          topic: string
+          venue: string
+        }
+        Update: {
+          created_at?: string | null
+          id?: string
+          lecture_date?: string
+          maulana_name?: string
+          maulana_photo?: string | null
+          published?: boolean | null
+          topic?: string
+          venue?: string
+        }
+        Relationships: []
+      }
+      publications: {
+        Row: {
+          cover_image_url: string | null
+          created_at: string | null
+          description: string | null
+          description_urdu: string | null
+          file_url: string | null
+          id: string
+          publication_date: string | null
+          published: boolean | null
+          title: string
+          title_urdu: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          cover_image_url?: string | null
+          created_at?: string | null
+          description?: string | null
+          description_urdu?: string | null
+          file_url?: string | null
+          id?: string
+          publication_date?: string | null
+          published?: boolean | null
+          title: string
+          title_urdu?: string | null
+        }
+        Update: {
+          cover_image_url?: string | null
+          created_at?: string | null
+          description?: string | null
+          description_urdu?: string | null
+          file_url?: string | null
+          id?: string
+          publication_date?: string | null
+          published?: boolean | null
+          title?: string
+          title_urdu?: string | null
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
