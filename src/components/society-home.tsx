@@ -22,7 +22,7 @@ import {
   Heart,
 } from "lucide-react";
 
-const societyLogo = "/al-mehdi-logo.webp";
+const societyLogo = "/unnamed%20(2).jpg";
 import { Button } from "@/components/ui/button";
 import {
   Sheet,
