@@ -22,7 +22,7 @@ import {
   Heart,
 } from "lucide-react";
 
-import societyLogo from "@/assets/al-mehdi-logo.png.asset.json";
+const societyLogo = "/al-mehdi-logo.webp";
 import { Button } from "@/components/ui/button";
 import {
   Sheet,
@@ -72,7 +72,7 @@ function HomeHeader() {
       <div className="mx-auto grid min-h-16 max-w-[1600px] grid-cols-[minmax(0,1fr)_auto_auto] items-center gap-2 px-4 sm:min-h-20 sm:gap-4 sm:px-6 xl:flex xl:gap-6 xl:px-8">
         <Link to="/" className="flex min-w-0 items-center gap-2.5 sm:gap-3"
           aria-label={language === "ur" ? "المہدی ایجوکیشنل سوسائٹی، صفحۂ اول" : "Al Mehdi Educational Society, Home"}>
-          <img src={societyLogo.url} alt="Al Mehdi Educational Society logo" className="size-10 shrink-0 object-contain sm:size-12" />
+          <img src={societyLogo} alt="Al Mehdi Educational Society logo" className="size-10 shrink-0 object-contain sm:size-12" />
           <span className="min-w-0">
             <span className="block truncate font-display text-sm font-bold text-deep sm:text-base">{language === "ur" ? "المہدی" : "Al Mehdi"}</span>
             <span className="hidden text-[10px] text-muted-foreground sm:block">{language === "ur" ? "ایجوکیشنل سوسائٹی" : "Educational Society"}</span>
@@ -479,7 +479,7 @@ function HomeFooter() {
     <footer className="bg-deep text-primary-foreground">
       <div className="mx-auto flex max-w-7xl flex-col gap-8 px-5 py-9 sm:px-6 lg:flex-row lg:items-center lg:justify-between xl:px-8">
         <Link to="/" className="flex min-w-0 items-center gap-3" aria-label="Al Mehdi Educational Society, Home">
-          <img src={societyLogo.url} alt="Al Mehdi Educational Society logo" className="size-11 shrink-0 object-contain" />
+          <img src={societyLogo} alt="Al Mehdi Educational Society logo" className="size-11 shrink-0 object-contain" />
           <span className="font-display text-sm font-semibold">Al Mehdi Educational Society</span>
         </Link>
         <nav aria-label="Footer navigation" className="flex flex-wrap gap-x-4 gap-y-2">
@@ -503,7 +503,7 @@ export function SocietyHomePage() {
           <div aria-hidden="true" className="pattern-geometric pointer-events-none absolute inset-0 opacity-70" />
           <div dir={isUrdu ? "rtl" : "ltr"} className="relative mx-auto flex w-full max-w-7xl items-center px-6 py-12 sm:px-8 sm:py-16 xl:px-12">
             <div className="flex max-w-3xl flex-col items-start gap-5 sm:gap-7">
-              <img src={societyLogo.url} alt="Al Mehdi Educational Society logo" className="size-16 shrink-0 object-contain sm:size-20 xl:size-24" />
+             <img src={societyLogo} alt="Al Mehdi Educational Society logo" className="size-16 shrink-0 object-contain sm:size-20 xl:size-24" />
               {isUrdu ? (
                 <>
                   <h1 className="font-urdu text-3xl font-semibold leading-[1.9] text-primary-foreground sm:text-4xl xl:text-5xl">المہدی ایجوکیشنل سوسائٹی</h1>
