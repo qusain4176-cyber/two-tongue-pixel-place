@@ -391,7 +391,7 @@ function HomeFooter() {
     <footer className="bg-deep text-primary-foreground">
       <div className="mx-auto flex max-w-7xl flex-col gap-8 px-5 py-9 sm:px-6 lg:flex-row lg:items-center lg:justify-between xl:px-8">
         <Link to="/" className="flex min-w-0 items-center gap-3" aria-label="Al Mehdi Educational Society, Home">
-          <img src={societyLogo} alt="Al Mehdi Educational Society logo" className="size-11 shrink-0 object-contain" />
+          <img src={societyLogo.url} alt="Al Mehdi Educational Society logo" className="size-11 shrink-0 object-contain" />
           <span className="font-display text-sm font-semibold">Al Mehdi Educational Society</span>
         </Link>
         <nav aria-label="Footer navigation" className="flex flex-wrap gap-x-4 gap-y-2">
@@ -415,7 +415,7 @@ export function SocietyHomePage() {
           <div aria-hidden="true" className="pattern-geometric pointer-events-none absolute inset-0 opacity-70" />
           <div dir={isUrdu ? "rtl" : "ltr"} className="relative mx-auto flex w-full max-w-7xl items-center px-6 py-12 sm:px-8 sm:py-16 xl:px-12">
             <div className="flex max-w-3xl flex-col items-start gap-5 sm:gap-7">
-             <img src={societyLogo} alt="Al Mehdi Educational Society logo" className="size-16 shrink-0 object-contain sm:size-20 xl:size-24" />
+             <img src={societyLogo.url} alt="Al Mehdi Educational Society logo" className="size-16 shrink-0 object-contain sm:size-20 xl:size-24" />
               {isUrdu ? (
                 <>
                   <h1 className="font-urdu text-3xl font-semibold leading-[1.9] text-primary-foreground sm:text-4xl xl:text-5xl">المہدی ایجوکیشنل سوسائٹی</h1>
