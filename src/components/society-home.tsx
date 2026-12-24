@@ -21,8 +21,9 @@ import {
   LayoutDashboard,
   Heart,
 } from "lucide-react";
-
-const societyLogo = "/unnamed%20(2).jpg";
+import societyLogo from "@/assets/al-mehdi-logo.png.asset.json";
+import mosqueHero from "@/assets/kabul-mosque-home.jpg.asset.json";
+import { LecturePhoto } from "@/components/lecture-photo";
 import { Button } from "@/components/ui/button";
 import {
   Sheet,
@@ -33,6 +34,7 @@ import {
 } from "@/components/ui/sheet";
 import { societySections } from "@/lib/society-sections";
 import { useSocietyLanguage } from "@/lib/society-language";
+import { isUpcomingLecture } from "@/lib/lecture-dates";
 import { supabase } from "@/lib/supabase";
 
 const sectionIcons: LucideIcon[] = [
@@ -72,7 +74,7 @@ function HomeHeader() {
       <div className="mx-auto grid min-h-16 max-w-[1600px] grid-cols-[minmax(0,1fr)_auto_auto] items-center gap-2 px-4 sm:min-h-20 sm:gap-4 sm:px-6 xl:flex xl:gap-6 xl:px-8">
         <Link to="/" className="flex min-w-0 items-center gap-2.5 sm:gap-3"
           aria-label={language === "ur" ? "المہدی ایجوکیشنل سوسائٹی، صفحۂ اول" : "Al Mehdi Educational Society, Home"}>
-          <img src={societyLogo} alt="Al Mehdi Educational Society logo" className="size-10 shrink-0 object-contain sm:size-12" />
+          <img src={societyLogo.url} alt="Al Mehdi Educational Society logo" width={300} height={300} className="size-10 shrink-0 object-contain sm:size-12" />
           <span className="min-w-0">
             <span className="block truncate font-display text-sm font-bold text-deep sm:text-base">{language === "ur" ? "المہدی" : "Al Mehdi"}</span>
             <span className="hidden text-[10px] text-muted-foreground sm:block">{language === "ur" ? "ایجوکیشنل سوسائٹی" : "Educational Society"}</span>
@@ -125,93 +127,6 @@ type LectureScheduleItem = {
   published: boolean;
 };
 
-// Local fallback data remains visible until at least one published lecture
-// is added to Supabase. Once Supabase has published records, those records
-// replace this temporary list.
-const lectureSchedule: LectureScheduleItem[] = [
-  {
-    id: "lecture-2026-12-06",
-    maulanaName: "مولانا جواد حیدر ہاشمی",
-    maulanaPhoto: "/lectures/maulana-jawad-haider-hashmi.jpg",
-    topic: "ہفتہ وار تربیتی و فکری دروس",
-    date: "2026-12-06",
-    venue: "Imamia Masjid",
-    published: true,
-  },
-  {
-    id: "lecture-2026-12-13",
-    maulanaName: "ڈاکٹر شہاب تہذیب جعفری",
-    maulanaPhoto: "/lectures/dr-shahab-tahzeeb-jafri.jpg",
-    topic: "ہفتہ وار تربیتی و فکری دروس",
-    date: "2026-12-13",
-    venue: "Imamia Masjid",
-    published: true,
-  },
-  {
-    id: "lecture-2026-12-20",
-    maulanaName: "مولانا سید ضیغم علی رضوی",
-    maulanaPhoto: "/lectures/syed-zigham-ali-rizvi.jpg",
-    topic: "ہفتہ وار تربیتی و فکری دروس",
-    date: "2026-12-20",
-    venue: "Imamia Masjid",
-    published: true,
-  },
-  {
-    id: "lecture-2026-12-27",
-    maulanaName: "مولانا قاری مظفر",
-    maulanaPhoto: "/lectures/qari-muzaffar.jpg",
-    topic: "ہفتہ وار تربیتی و فکری دروس",
-    date: "2026-12-27",
-    venue: "Imamia Masjid",
-    published: true,
-  },
-  {
-    id: "lecture-2027-01-03",
-    maulanaName: "مولانا جمشید اقبال",
-    maulanaPhoto: "/lectures/jamshed-iqbal.jpg",
-    topic: "ہفتہ وار تربیتی و فکری دروس",
-    date: "2027-01-03",
-    venue: "Imamia Masjid",
-    published: true,
-  },
-  {
-    id: "lecture-2027-01-10",
-    maulanaName: "مولانا مجاہد حسین دامانی",
-    maulanaPhoto: "/lectures/mujahid-hussain-damani.jpg",
-    topic: "ہفتہ وار تربیتی و فکری دروس",
-    date: "2027-01-10",
-    venue: "Imamia Masjid",
-    published: true,
-  },
-  {
-    id: "lecture-2027-01-17",
-    maulanaName: "مولانا بشیر نقوی",
-    maulanaPhoto: "/lectures/bashir-naqvi.jpg",
-    topic: "ہفتہ وار تربیتی و فکری دروس",
-    date: "2027-01-17",
-    venue: "Imamia Masjid",
-    published: true,
-  },
-  {
-    id: "lecture-2027-01-24",
-    maulanaName: "مولانا کاظم عباس نقوی",
-    maulanaPhoto: "/lectures/kazim-abbas-naqvi.jpg",
-    topic: "ہفتہ وار تربیتی و فکری دروس",
-    date: "2027-01-24",
-    venue: "Imamia Masjid",
-    published: true,
-  },
-  {
-    id: "lecture-2027-01-31",
-    maulanaName: "مولانا شاہد رضا کاشفی",
-    maulanaPhoto: "/lectures/shahid-rizvi-kashfi.jpg",
-    topic: "ہفتہ وار تربیتی و فکری دروس",
-    date: "2027-01-31",
-    venue: "Imamia Masjid",
-    published: true,
-  },
-];
-
 function scheduleDateKey(date: Date) {
   const year = date.getFullYear();
   const month = String(date.getMonth() + 1).padStart(2, "0");
@@ -240,13 +155,7 @@ function LectureDetails({ lectures }: { lectures: LectureScheduleItem[] }) {
     <div className="space-y-3">
       {lectures.map((lecture) => (
         <Link key={lecture.id} to="/lectures" className="group flex flex-col gap-4 border border-border bg-card p-4 transition-colors hover:border-gold sm:flex-row sm:items-center">
-          <div className="size-24 shrink-0 overflow-hidden bg-pearl">
-            {lecture.maulanaPhoto ? (
-              <img src={lecture.maulanaPhoto} alt={lecture.maulanaName} className="size-full object-cover" />
-            ) : (
-              <div className="flex size-full items-center justify-center text-teal/60"><BookOpen className="size-9" /></div>
-            )}
-          </div>
+          <LecturePhoto src={lecture.maulanaPhoto} alt={lecture.maulanaName} className="size-24 shrink-0" />
           <div className="min-w-0 flex-1">
             <h4 className="font-display text-base font-bold text-deep group-hover:text-teal">{lecture.maulanaName}</h4>
             <p className="mt-1 text-sm leading-6 text-muted-foreground">{lecture.topic}</p>
@@ -262,7 +171,9 @@ function LectureDetails({ lectures }: { lectures: LectureScheduleItem[] }) {
 
 function MonthlyLectureSchedule() {
   const [activeTab, setActiveTab] = useState<"upcoming" | "schedule">("upcoming");
-  const [lectures, setLectures] = useState<LectureScheduleItem[]>(lectureSchedule);
+  const [lectures, setLectures] = useState<LectureScheduleItem[]>([]);
+  const [isLoading, setIsLoading] = useState(true);
+  const [loadError, setLoadError] = useState(false);
   const [visibleMonth, setVisibleMonth] = useState(() => {
     const now = new Date();
     return new Date(now.getFullYear(), now.getMonth(), 1);
@@ -279,22 +190,17 @@ function MonthlyLectureSchedule() {
     let cancelled = false;
 
     async function loadLectures() {
-      const { data, error } = await supabase
-        .from("lectures")
-        .select("id, maulana_name, maulana_photo, topic, lecture_date, venue, published")
-        .eq("published", true)
-        .order("lecture_date", { ascending: true });
+      try {
+        const { data, error } = await supabase
+          .from("lectures")
+          .select("id, maulana_name, maulana_photo, topic, lecture_date, venue, published")
+          .eq("published", true)
+          .order("lecture_date", { ascending: true });
 
-      if (error) {
-        console.error("Error loading published lectures from Supabase:", error);
-        return;
-      }
+        if (error) throw error;
+        if (cancelled) return;
 
-      if (cancelled || !data) return;
-
-      // Use database records when available; otherwise keep the local fallback.
-      if (data.length > 0) {
-        const databaseLectures: LectureScheduleItem[] = data.map((item) => ({
+        setLectures((data ?? []).map((item) => ({
           id: item.id,
           maulanaName: item.maulana_name,
           maulanaPhoto: item.maulana_photo ?? "",
@@ -302,9 +208,14 @@ function MonthlyLectureSchedule() {
           date: item.lecture_date,
           venue: item.venue,
           published: item.published,
-        }));
-
-        setLectures(databaseLectures);
+        })));
+      } catch (error) {
+        if (!cancelled) {
+          console.error("Error loading published lectures from Supabase:", error);
+          setLoadError(true);
+        }
+      } finally {
+        if (!cancelled) setIsLoading(false);
       }
     }
 
@@ -320,7 +231,8 @@ function MonthlyLectureSchedule() {
     () => lectures.filter((lecture) => lecture.published).sort((a, b) => a.date.localeCompare(b.date)),
     [lectures],
   );
-  const upcomingLecture = publishedLectures.find((lecture) => lecture.date >= today);
+  const now = new Date();
+  const upcomingLecture = publishedLectures.find((lecture) => isUpcomingLecture(lecture.date, now));
 
   // Only Sundays are rendered as selectable dates.
   const sundayDates = useMemo(() => {
