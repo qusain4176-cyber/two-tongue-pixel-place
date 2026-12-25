@@ -31,6 +31,7 @@ export function LecturePhoto({ src, alt, className, iconClassName }: LecturePhot
         src={imageSource}
         alt={alt}
         loading="lazy"
+        decoding="async"
         width={640}
         height={800}
         onError={() => {

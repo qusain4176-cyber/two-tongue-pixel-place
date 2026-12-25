@@ -282,7 +282,7 @@ function MonthlyLectureSchedule() {
               {upcomingLecture ? (
                 <Link to="/lectures" className="group grid gap-5 sm:grid-cols-[minmax(180px,0.7fr)_1.3fr]">
                   <div className="aspect-[4/5] max-h-80 overflow-hidden bg-pearl">
-                    {upcomingLecture.maulanaPhoto ? <img src={upcomingLecture.maulanaPhoto} alt={upcomingLecture.maulanaName} className="size-full object-cover" /> : <div className="flex size-full items-center justify-center text-teal/60"><BookOpen className="size-14" /></div>}
+                    <LecturePhoto src={upcomingLecture.maulanaPhoto} alt={upcomingLecture.maulanaName} className="size-full" iconClassName="size-14" />
                   </div>
                   <div className="flex flex-col items-start gap-3 py-1">
                     <span className="border border-gold/70 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-teal">Upcoming</span>
@@ -391,7 +391,7 @@ function HomeFooter() {
     <footer className="bg-deep text-primary-foreground">
       <div className="mx-auto flex max-w-7xl flex-col gap-8 px-5 py-9 sm:px-6 lg:flex-row lg:items-center lg:justify-between xl:px-8">
         <Link to="/" className="flex min-w-0 items-center gap-3" aria-label="Al Mehdi Educational Society, Home">
-          <img src={societyLogo.url} alt="Al Mehdi Educational Society logo" className="size-11 shrink-0 object-contain" />
+          <img src={societyLogo.url} alt="Al Mehdi Educational Society logo" width={300} height={300} className="size-11 shrink-0 object-contain" />
           <span className="font-display text-sm font-semibold">Al Mehdi Educational Society</span>
         </Link>
         <nav aria-label="Footer navigation" className="flex flex-wrap gap-x-4 gap-y-2">
@@ -412,10 +412,12 @@ export function SocietyHomePage() {
       <HomeHeader />
       <main>
         <section className="relative isolate flex min-h-[410px] overflow-hidden bg-deep text-primary-foreground sm:min-h-[500px] xl:min-h-[660px]">
-          <div aria-hidden="true" className="pattern-geometric pointer-events-none absolute inset-0 opacity-70" />
-          <div dir={isUrdu ? "rtl" : "ltr"} className="relative mx-auto flex w-full max-w-7xl items-center px-6 py-12 sm:px-8 sm:py-16 xl:px-12">
+          <img src={mosqueHero.url} alt="" aria-hidden="true" fetchPriority="high" width={1920} height={1440} className="absolute inset-0 size-full object-cover" />
+          <div aria-hidden="true" className="absolute inset-0 bg-deep/65" />
+          <div aria-hidden="true" className="pattern-geometric pointer-events-none absolute inset-0 opacity-30" />
+          <div dir={isUrdu ? "rtl" : "ltr"} className="relative z-10 mx-auto flex w-full max-w-7xl items-center px-6 py-12 sm:px-8 sm:py-16 xl:px-12">
             <div className="flex max-w-3xl flex-col items-start gap-5 sm:gap-7">
-             <img src={societyLogo.url} alt="Al Mehdi Educational Society logo" className="size-16 shrink-0 object-contain sm:size-20 xl:size-24" />
+              <img src={societyLogo.url} alt="Al Mehdi Educational Society logo" width={300} height={300} className="size-16 shrink-0 object-contain sm:size-20 xl:size-24" />
               {isUrdu ? (
                 <>
                   <h1 className="font-urdu text-3xl font-semibold leading-[1.9] text-primary-foreground sm:text-4xl xl:text-5xl">المہدی ایجوکیشنل سوسائٹی</h1>

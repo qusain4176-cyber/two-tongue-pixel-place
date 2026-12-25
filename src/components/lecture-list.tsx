@@ -5,8 +5,8 @@ import {
   Mic2,
   Search,
   RotateCcw,
-  BookOpen,
 } from "lucide-react";
+import { LecturePhoto } from "@/components/lecture-photo";
 import { supabase } from "@/lib/supabase";
 
 type Lecture = {
@@ -196,23 +196,11 @@ export function LectureList() {
                     key={lecture.id}
                     className="flex min-w-0 gap-3 border-b border-border pb-5"
                   >
-                    <div className="size-28 shrink-0 overflow-hidden bg-pearl sm:size-32">
-                      {lecture.photo ? (
-                        <img
-                          src={lecture.photo}
-                          alt={lecture.speaker}
-                          loading="lazy"
-                          onError={(event) => {
-                            event.currentTarget.style.display = "none";
-                          }}
-                          className="size-full object-cover"
-                        />
-                      ) : (
-                        <div className="flex size-full items-center justify-center text-teal">
-                          <BookOpen className="size-9" />
-                        </div>
-                      )}
-                    </div>
+                    <LecturePhoto
+                      src={lecture.photo}
+                      alt={lecture.speaker}
+                      className="size-28 shrink-0 sm:size-32"
+                    />
 
                     <div className="min-w-0 pt-2">
                       <h2 className="text-sm font-semibold leading-6 text-teal">

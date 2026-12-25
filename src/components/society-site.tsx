@@ -95,7 +95,7 @@ function SiteSidebar() {
     <Sidebar collapsible="icon" className="border-sidebar-border">
       <SidebarHeader className="gap-0 bg-deep px-4 py-5 text-primary-foreground group-data-[collapsible=icon]:px-2">
         <div className="flex min-w-0 items-center gap-3 group-data-[collapsible=icon]:justify-center">
-          <img src={societyLogo.url} alt="Al Mehdi Educational Society logo" className="size-11 shrink-0 object-contain" />
+          <img src={societyLogo.url} alt="Al Mehdi Educational Society logo" width={300} height={300} className="size-11 shrink-0 object-contain" />
           <div className="min-w-0 group-data-[collapsible=icon]:hidden">
             <p className="font-display text-sm font-bold leading-5">Al Mehdi</p>
             <p className="mt-1 text-[10px] leading-4 text-primary-foreground/75">Educational Society</p>
@@ -177,7 +177,7 @@ function SocietyLayout({ section }: { section: SocietySection }) {
         <header className="sticky top-0 z-20 grid min-h-16 grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3 border-b border-border bg-background/95 px-4 backdrop-blur sm:gap-5 sm:px-6">
           <SidebarTrigger className="size-9" aria-label="Toggle navigation" />
           <div className="flex min-w-0 items-center gap-2 sm:gap-3">
-            <img src={societyLogo.url} alt="" aria-hidden="true" className="size-9 shrink-0 object-contain sm:hidden" />
+            <img src={societyLogo.url} alt="" aria-hidden="true" width={300} height={300} className="size-9 shrink-0 object-contain sm:hidden" />
             <span className="hidden truncate font-display text-sm font-semibold text-deep sm:block">Al Mehdi Educational Society</span>
             <span className="truncate font-display text-xs font-semibold text-teal sm:hidden">Al Mehdi</span>
           </div>
